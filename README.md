@@ -6,23 +6,16 @@ Website personal branding berbasis **Laravel** yang dikembangkan untuk memenuhi 
 
 ## Fitur & Halaman Utama
 
-1. **Home (`/`)**
-   - Hero section dengan identitas singkat, tagline *"Personal digital space: learning, experimenting, solving."*, serta avatar responsif yang menyesuaikan tema (Light/Dark Mode).
-   - Ringkasan bidang keahlian (*Full-Stack Web*, *Desktop Systems*, dan *Computational & Quant*).
-   - Pratinjau karya unggulan dan artikel blog terbaru.
-2. **About (`/about`)**
-   - Profil lengkap mahasiswa Informatika Universitas Ciputra dan fokus rekayasa perangkat lunak menuju bidang *Computational Science Engineering*.
-   - Riwayat pengalaman pengembangan proyek serta daftar keahlian teknis (*tech stack*).
-3. **Portfolio (`/portfolio`)**
-   - Menampilkan daftar karya/proyek menggunakan data terstruktur dari `database/dummyportfolios.php` dan komponen Blade `<x-portfolio-card />`.
-   - Mencakup 3 proyek utama: **Fluensy**, **FirstDip**, dan **Multi-Branch Retail POS & Inventory**.
-4. **Blog (`/blog` & `/blog/{slug}`)**
-   - Menampilkan 5 artikel teknis dari `database/dummyblogs.php` menggunakan komponen `<x-blog-card />`.
-   - Dilengkapi halaman detail artikel dinamis berdasarkan parameter `{slug}` dengan penanganan `404 Not Found` apabila artikel tidak ditemukan.
-5. **Contact (`/contact`)**
-   - Informasi kontak langsung (Email, GitHub, LinkedIn) dan formulir pengiriman pesan dengan validasi request pada Controller.
-6. **Light & Dark Mode Switcher**
-   - Pergantian tema cerah dan gelap berbasis Tailwind CSS (`darkMode: 'class'`) dengan penyimpanan preferensi di `localStorage` dan transisi halus pada elemen UI maupun avatar.
+### Halaman
+* **Home (`/`)** — Ringkasan profil, tagline *"Personal digital space: learning, experimenting, solving."*, fokus keahlian utama, serta pratinjau karya unggulan dan artikel terbaru.
+* **About (`/about`)** — Latar belakang pendidikan di Informatika Universitas Ciputra, arah minat menuju *Computational Science Engineering*, rekam jejak proyek, dan daftar *tech stack*.
+* **Portfolio (`/portfolio`)** — Katalog proyek yang dirender secara dinamis menggunakan Blade Component, menampilkan **Fluensy**, **FirstDip**, dan **Multi-Branch Retail POS & Inventory**.
+* **Blog (`/blog` & `/blog/{slug}`)** — Daftar tulisan teknis lengkap dengan halaman baca detail berbasis *slug* serta penanganan `404 Not Found` untuk URL yang tidak valid.
+* **Contact (`/contact`)** — Tautan langsung ke Email, GitHub, dan LinkedIn, disertai formulir pesan dengan validasi server-side di Controller.
+
+### Fitur Antarmuka
+* **Dual-Theme Switcher (Light & Dark Mode)** — Pergantian tema cerah dan gelap berbasis Tailwind CSS (`darkMode: 'class'`) yang menyimpan preferensi pengguna di `localStorage`, lengkap dengan transisi halus pada elemen UI dan avatar.
+* **Responsive & Modular UI** — Tata letak adaptif untuk desktop maupun mobile dengan komponen antarmuka yang dapat digunakan kembali (*reusable Blade components*).
 
 ---
 
