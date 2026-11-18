@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <!-- Background Rounded Square -->
+  <rect width="64" height="64" rx="16" fill="#09090b" />
+  <rect x="1.5" y="1.5" width="61" height="61" rx="14.5" stroke="#10b981" stroke-opacity="0.4" stroke-width="3" />
+  
+  <!-- Monogram "f." -->
+  <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#10b981" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="34" font-weight="700" letter-spacing="-1">
+    f.
+  </text>
+</svg>
