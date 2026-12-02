@@ -40,7 +40,7 @@
 
     <div class="space-y-3 pt-2 border-t border-zinc-100 dark:border-zinc-800/60">
       <div class="flex flex-wrap gap-1.5">
-        @foreach ($item->technologies as$tech)
+        @foreach ($item->technologies as $tech)
           <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300">
             {{ $tech->name }}
           </span>

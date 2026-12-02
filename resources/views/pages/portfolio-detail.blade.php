@@ -33,8 +33,11 @@
       </div>
     @endif
 
+    @php
+      $paragraphs = preg_split('/\r\n|\r|\n/', $portfolio->description, -1, PREG_SPLIT_NO_EMPTY);
+    @endphp
     <div class="space-y-4 text-zinc-700 dark:text-zinc-300 leading-relaxed text-base">
-      @foreach (preg_split('/\r\n|\r|\n/', $portfolio->description, -1, PREG_SPLIT_NO_EMPTY) as $paragraph)
+      @foreach ($paragraphs as $paragraph)
         <p>{{ $paragraph }}</p>
       @endforeach
     </div>
