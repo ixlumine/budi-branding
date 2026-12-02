@@ -1,4 +1,4 @@
-# Personal Branding Website — Budi (`foldss.xyz`)
+# Personal Branding Website — Budi
 
 Website personal branding berbasis **Laravel** dan **MySQL** yang dikembangkan sebagai kelanjutan dari tugas **AFL-1** menuju **AFL-2 Web Development (Universitas Ciputra)**. Website ini berfungsi sebagai ruang digital (*personal digital space*) yang kini mengelola data portofolio, artikel blog, kategori, teknologi, serta komentar secara dinamis melalui database relasional.
 
