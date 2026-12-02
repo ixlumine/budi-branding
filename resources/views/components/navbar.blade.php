@@ -15,7 +15,7 @@
       <nav class="hidden md:flex items-center gap-1 text-sm">
         <a href="{{ route('home') }}" class="px-3 py-1.5 rounded-md transition {{ request()->routeIs('home') ? 'text-emerald-600 dark:text-emerald-400 bg-zinc-100 dark:bg-zinc-900 font-medium' : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100' }}">Home</a>
         <a href="{{ route('about') }}" class="px-3 py-1.5 rounded-md transition {{ request()->routeIs('about') ? 'text-emerald-600 dark:text-emerald-400 bg-zinc-100 dark:bg-zinc-900 font-medium' : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100' }}">About</a>
-        <a href="{{ route('portfolio') }}" class="px-3 py-1.5 rounded-md transition {{ request()->routeIs('portfolio') ? 'text-emerald-600 dark:text-emerald-400 bg-zinc-100 dark:bg-zinc-900 font-medium' : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100' }}">Portfolio</a>
+        <a href="{{ route('portfolio') }}" class="px-3 py-1.5 rounded-md transition {{ request()->routeIs('portfolio*') ? 'text-emerald-600 dark:text-emerald-400 bg-zinc-100 dark:bg-zinc-900 font-medium' : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100' }}">Portfolio</a>
         <a href="{{ route('blog') }}" class="px-3 py-1.5 rounded-md transition {{ request()->routeIs('blog*') ? 'text-emerald-600 dark:text-emerald-400 bg-zinc-100 dark:bg-zinc-900 font-medium' : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100' }}">Blog</a>
         <a href="{{ route('contact') }}" class="ml-2 px-3.5 py-1.5 rounded-md font-medium transition {{ request()->routeIs('contact') ? 'bg-emerald-500 text-zinc-950' : 'bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-950 hover:bg-emerald-500 hover:text-zinc-950 dark:hover:bg-emerald-400' }}">Contact</a>
       </nav>
@@ -45,7 +45,7 @@
   <div id="mobile-menu" class="hidden md:hidden border-t border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#111114] px-4 py-3 space-y-1">
     <a href="{{ route('home') }}" class="block px-3 py-2 rounded-md text-sm {{ request()->routeIs('home') ? 'text-emerald-600 dark:text-emerald-400 bg-zinc-100 dark:bg-zinc-800 font-medium' : 'text-zinc-700 dark:text-zinc-300' }}">Home</a>
     <a href="{{ route('about') }}" class="block px-3 py-2 rounded-md text-sm {{ request()->routeIs('about') ? 'text-emerald-600 dark:text-emerald-400 bg-zinc-100 dark:bg-zinc-800 font-medium' : 'text-zinc-700 dark:text-zinc-300' }}">About</a>
-    <a href="{{ route('portfolio') }}" class="block px-3 py-2 rounded-md text-sm {{ request()->routeIs('portfolio') ? 'text-emerald-600 dark:text-emerald-400 bg-zinc-100 dark:bg-zinc-800 font-medium' : 'text-zinc-700 dark:text-zinc-300' }}">Portfolio</a>
+    <a href="{{ route('portfolio') }}" class="block px-3 py-2 rounded-md text-sm {{ request()->routeIs('portfolio*') ? 'text-emerald-600 dark:text-emerald-400 bg-zinc-100 dark:bg-zinc-800 font-medium' : 'text-zinc-700 dark:text-zinc-300' }}">Portfolio</a>
     <a href="{{ route('blog') }}" class="block px-3 py-2 rounded-md text-sm {{ request()->routeIs('blog*') ? 'text-emerald-600 dark:text-emerald-400 bg-zinc-100 dark:bg-zinc-800 font-medium' : 'text-zinc-700 dark:text-zinc-300' }}">Blog</a>
     <a href="{{ route('contact') }}" class="block px-3 py-2 rounded-md text-sm text-emerald-600 dark:text-emerald-400 font-medium">Contact</a>
   </div>

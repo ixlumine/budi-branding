@@ -2,6 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Blog;
+use App\Models\Portfolio;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
@@ -9,12 +12,19 @@ class PageController extends Controller
 {
     public function home(): View
     {
-        $portfolios = require database_path('dummyportfolios.php');
-        $blogs = require database_path('dummyblogs.php');
+        $portfolios = Portfolio::with('technologies')
+            ->latest('published_at')
+            ->take(3)
+            ->get();
+
+        $latestPosts = Blog::with('category')
+            ->latest('published_at')
+            ->take(2)
+            ->get();
 
         return view('pages.home', [
             'portfolios' => $portfolios,
-            'latestPosts' => array_slice($blogs, 0, 2),
+            'latestPosts' => $latestPosts,
         ]);
     }
 
@@ -23,18 +33,67 @@ class PageController extends Controller
         return view('pages.about');
     }
 
-    public function portfolio(): View
+    public function portfolio(Request $request): View
     {
-        $portfolios = require database_path('dummyportfolios.php');
+        $query = Portfolio::with('technologies');
+
+        if ($search = $request->input('search')) {
+            $query->where(function ($q) use ($search) {
+                $q->where('title', 'like', "%{$search}%")
+                  ->orWhere('description', 'like', "%{$search}%")
+                  ->orWhereHas('technologies', function ($techQuery) use ($search) {
+                      $techQuery->where('name', 'like', "%{$search}%");
+                  });
+            });
+        }
+
+        match ($request->input('sort', 'latest')) {
+            'oldest' => $query->orderBy('published_at', 'asc'),
+            'title_asc' => $query->orderBy('title', 'asc'),
+            'title_desc' => $query->orderBy('title', 'desc'),
+            default => $query->orderBy('published_at', 'desc'),
+        };
+
+        $portfolios = $query->paginate(6)->withQueryString();
 
         return view('pages.portfolio', [
             'portfolios' => $portfolios,
         ]);
     }
 
-    public function blog(): View
+    public function portfolioDetail(string $slug): View
     {
-        $posts = require database_path('dummyblogs.php');
+        $portfolio = Portfolio::with('technologies')
+            ->where('slug', $slug)
+            ->firstOrFail();
+
+        return view('pages.portfolio-detail', [
+            'portfolio' => $portfolio,
+        ]);
+    }
+
+    public function blog(Request $request): View
+    {
+        $query = Blog::with('category')->withCount('comments');
+
+        if ($search = $request->input('search')) {
+            $query->where(function ($q) use ($search) {
+                $q->where('title', 'like', "%{$search}%")
+                  ->orWhere('content', 'like', "%{$search}%")
+                  ->orWhereHas('category', function ($catQuery) use ($search) {
+                      $catQuery->where('name', 'like', "%{$search}%");
+                  });
+            });
+        }
+
+        match ($request->input('sort', 'latest')) {
+            'oldest' => $query->orderBy('published_at', 'asc'),
+            'title_asc' => $query->orderBy('title', 'asc'),
+            'title_desc' => $query->orderBy('title', 'desc'),
+            default => $query->orderBy('published_at', 'desc'),
+        };
+
+        $posts = $query->paginate(6)->withQueryString();
 
         return view('pages.blog', [
             'posts' => $posts,
@@ -43,16 +102,28 @@ class PageController extends Controller
 
     public function blogDetail(string $slug): View
     {
-        $posts = require database_path('dummyblogs.php');
-        $post = collect($posts)->firstWhere('slug', $slug);
-
-        if (! $post) {
-            abort(404);
-        }
+        $post = Blog::with([
+            'category',
+            'comments' => fn ($query) => $query->latest(),
+        ])->where('slug', $slug)->firstOrFail();
 
         return view('pages.blog-detail', [
             'post' => $post,
         ]);
+    }
+
+    public function storeComment(Request $request, string $slug): RedirectResponse
+    {
+        $post = Blog::where('slug', $slug)->firstOrFail();
+
+        $validated = $request->validate([
+            'author_name' => ['required', 'string', 'max:100'],
+            'content' => ['required', 'string', 'max:1000'],
+        ]);
+
+        $post->comments()->create($validated);
+
+        return back()->with('success', 'Komentar berhasil ditambahkan.');
     }
 
     public function contact(): View
@@ -60,7 +131,7 @@ class PageController extends Controller
         return view('pages.contact');
     }
 
-    public function sendContact(Request $request)
+    public function sendContact(Request $request): RedirectResponse
     {
         $request->validate([
             'name' => 'required|string|max:100',
